@@ -20,8 +20,7 @@ A small-office IT environment I built from scratch in VMware to practise real he
 | [0. Network and router](Module-0/) | Moved a live AD domain behind pfSense on a new subnet | Re-IP'd the domain controller, rebuilt DHCP and DNS, added reverse zones, tested layer by layer |
 | [1. Break-fix drills](Module-1/) | 8 staged help desk incidents, each written up as a ticket | 169.254 / DHCP, missing gateway, wrong DNS, missing record, full scope, firewall block, IP conflict |
 | [2. Remote-access VPN](Module-2/) | WireGuard on pfSense for a remote laptop | Split tunnel, least-privilege rules, fixed a real key mismatch with tcpdump and `wg show` |
-| [5. GLPI service desk](Module-5/) | Ticketing with AD sign-in, SLAs, escalation and inventory | Incident and service request end to end, escalation with private notes, GLPI Agent inventory |
-| [3. Microsoft cloud identity](Module-3/) | Entra ID hybrid identity design | Blocked by tenant permissions; documented what I tried and the approved route forward |
+| [3. GLPI service desk](Module-3/) | Ticketing with AD sign-in, SLAs, escalation and inventory | Incident and service request end to end, escalation with private notes, GLPI Agent inventory |
 
 ## Troubleshooting log
 

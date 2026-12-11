@@ -93,15 +93,15 @@ All 4 layered tests passed: own IP, gateway ping, internal DNS, internet.
 
 ---
 
-## Module 3 prep: Azure for Students
+## Side attempt: Azure for Students
 
 ### Issue #7 (open): Azure subscription landed in my school's tenant
 **Date:** 2026-12-05
 **Symptom:** After activating Azure for Students through the GitHub Student Pack, the portal showed my school account and the directory "SENECA (seneca.onmicrosoft.com)" at the top right.
 **Investigation:** The subscription was created inside the school's Microsoft Entra tenant, where I'm only a regular user.
 **Root cause:** I signed in with my school account instead of a personal Microsoft account during activation.
-**Impact:** In the school's tenant I can't create users, assign Entra roles or sync my lab's AD, which Module 3 needs. The $100 credit itself is fine.
-**Fix (planned for Module 3):** Create my own Entra tenant (Entra ID > Manage tenants > Create), where I'll be Global Administrator, then move the subscription to it (Subscription > Change directory). If the school blocks either step, use the new tenant for identity work and keep the subscription only for the Azure VM part.
+**Impact:** In the school's tenant I can't create users, assign Entra roles or sync my lab's AD, which cloud identity work needs. The $100 credit itself is fine.
+**Fix (planned):** Create my own Entra tenant (Entra ID > Manage tenants > Create), where I'll be Global Administrator, then move the subscription to it (Subscription > Change directory). If the school blocks either step, use the new tenant for identity work and keep the subscription only for the Azure VM part.
 **Explain it to a user:** "Your account got set up under the wrong organization. I'll move it to the right one."
 **Real-world lesson:** Always check which account and which tenant you're signed into before making changes, using the top-right corner of the portal. People with several work, school and personal accounts make this mistake all the time, and in a company it can mean changing the wrong organization's settings.
 
@@ -172,7 +172,7 @@ All 4 layered tests passed: own IP, gateway ping, internal DNS, internet.
 
 ---
 
-## Module 5: GLPI server (Ubuntu)
+## Module 3: GLPI server (Ubuntu)
 
 ### Issue #13: Ubuntu installer froze, and the server booted with no user account
 **Date:** 2026-12-06
@@ -214,7 +214,7 @@ All 4 layered tests passed: own IP, gateway ping, internal DNS, internet.
 
 ---
 
-## Module 3: Microsoft cloud
+## Side attempt: Microsoft cloud tenant
 
 ### Issue #16: Couldn't create my own Entra tenant (blocked by school policy, no free alternative)
 **Date:** 2026-12-11
