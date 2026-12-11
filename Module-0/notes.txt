@@ -1,0 +1,37 @@
+Module 0 notes (Sat Dec 5, 2026)
+
+WHAT I BUILT
+I put a pfSense router in front of my Windows Server domain (lab.internal) in VMware Workstation.
+Before this, DC01 and my Windows 11 PC used VMware's built-in NAT router at 192.168.163.2, which I couldn't see or configure.
+Now the setup is:
+  WIN11-01 (10.10.10.100, from DHCP) -> DC01 (10.10.10.10, DNS and DHCP) -> pfSense (10.10.10.1) -> internet
+
+Changes I made:
+- Made a new host-only network in VMware (VMnet2, 10.10.10.0/24) with VMware's DHCP and the host adapter turned off.
+- Installed pfSense CE 2.9.2 with two network cards: WAN on NAT (em0), LAN on VMnet2 (em1).
+- Moved DC01 to 10.10.10.10 with gateway 10.10.10.1, re-registered its DNS records and restarted Netlogon.
+- Replaced the old DNS forwarders (8.8.8.8 and 192.168.163.2) with pfSense at 10.10.10.1.
+- Deleted the old DHCP scope and made a new one, Office-LAN: 10.10.10.100 to .150, router .1, DNS .10, domain lab.internal.
+- Ran the pfSense setup wizard from WIN11-01, set the time zone to Toronto, changed the default admin password, and unticked "block private" and "block bogon" on the WAN because my WAN sits on VMware's private network.
+
+All 4 tests passed on WIN11-01: ipconfig, ping 10.10.10.1, nslookup dc01, ping microsoft.com.
+
+WHAT BROKE
+1. VMnet2 came with VMware's default settings (random subnet, DHCP on, host adapter on). I changed them before plugging anything in.
+2. The pfSense installer quit and left me at a command line. I rebooted it and started over.
+3. "Cannot reach the Netgate Servers." pfSense WAN was set to DHCP, but VMware's DHCP was turned off on VMnet8, so it never got an address. I turned DHCP on for VMnet8 and it worked.
+4. The installer said "installation failed" at the very end. The log had no errors, so I ejected the ISO and booted from the disk. pfSense started fine, so the message was wrong. The pipe key also didn't work in the VM console, so I searched the log with grep -e instead.
+5. I thought I'd made the new DHCP scope, but when I went to screenshot it only the old scope was there. I redid the wizard and checked the scope options before connecting the PC.
+6. nslookup shows "Server: UnKnown". DNS answers correctly, but there's no reverse lookup zone for 10.10.10.x yet. Still open, I'll fix it next session.
+
+WHAT I LEARNED
+- Troubleshoot in layers: my own IP, then the gateway, then DNS, then the internet. The first test that fails tells you where the problem is.
+- A 169.254 address (or a router with no WAN address) means the device asked for DHCP and nobody answered.
+- Error messages can be wrong. If the log doesn't back up the error, check the actual result.
+- Check that a change really happened before moving on. That's how I caught the missing DHCP scope.
+- Write down the old settings before changing anything, and take a snapshot so you can undo it.
+- Servers and routers get static IPs. User PCs get theirs from DHCP.
+- Domain PCs should only use the company's DNS server, never 8.8.8.8 directly.
+
+NEXT
+Fix issue 6 (reverse lookup zone), then start Module 1 break-fix drills.
